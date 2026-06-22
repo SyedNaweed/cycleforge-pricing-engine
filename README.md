@@ -1,82 +1,104 @@
-````md
 # 🚴 CycleForge Pricing Engine
 
-A full-stack pricing engine developed as part of the **Hero Cycles Engineering Assignment**.
-
-## Overview
-
-CycleForge enables sales teams to create bicycle configurations, manage component pricing, and instantly generate accurate pricing breakdowns.
-
-The application eliminates spreadsheet-based pricing workflows and provides a centralized platform for configuring bicycle builds and calculating prices in real time.
+> A full-stack bicycle configuration and pricing platform developed for the Hero Cycles Engineering Assignment.
 
 ---
 
-## ✨ Features
+## Problem Statement
 
-### Parts Management
+Hero Cycles manages thousands of bicycle configurations with frequently changing component costs. Traditional spreadsheet-based pricing workflows are difficult to maintain, error-prone, and inefficient when component prices change.
 
-- ✅ Create Parts
-- ✅ View Parts
-- ✅ Update Parts
-- ✅ Delete Parts
+CycleForge solves this problem by providing a centralized pricing engine that enables sales teams to:
+
+* Manage bicycle components
+* Build custom cycle configurations
+* Generate real-time pricing
+* View component-wise cost breakdowns
+* Save and reuse configurations
+
+---
+
+## Solution Overview
+
+CycleForge is a full-stack web application that allows users to dynamically configure bicycles using modular components such as frames, tyres, gear sets, brakes, seats, and handlebars.
+
+The system automatically calculates pricing based on selected components and stores configurations in MongoDB Atlas for future access.
+
+---
+
+## Key Features
+
+### Component Management
+
+* Create Parts
+* View Parts
+* Update Parts
+* Delete Parts
 
 ### Configuration Management
 
-- ✅ Save Configurations
-- ✅ Load Configurations
-- ✅ Delete Configurations
-- ✅ Persistent Storage with MongoDB Atlas
+* Save Configurations
+* Load Saved Configurations
+* Delete Configurations
+* Persistent Cloud Storage
 
 ### Pricing Engine
 
-- ✅ Real-Time Price Calculation
-- ✅ Component-Wise Price Breakdown
-- ✅ Dynamic Total Pricing
+* Real-Time Price Calculation
+* Dynamic Price Updates
+* Component-Wise Cost Breakdown
+* Instant Total Cost Generation
 
 ### Dashboard
 
-- ✅ Total Saved Configurations
-- ✅ Current Build Price Overview
-- ✅ Quick Access to Saved Builds
+* Total Saved Configurations
+* Current Build Cost
+* Configuration History
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 ### Frontend
 
-- React
-- Vite
-- Axios
-- CSS
+* React
+* Vite
+* Axios
+* CSS
 
 ### Backend
 
-- Node.js
-- Express.js
+* Node.js
+* Express.js
 
 ### Database
 
-- MongoDB Atlas
-- Mongoose
+* MongoDB Atlas
+* Mongoose
 
 ---
 
-## 🏗️ Architecture
+## System Architecture
 
 ```text
-Frontend (React)
-        │
-        ▼
-REST API (Express.js)
-        │
-        ▼
-MongoDB Atlas
+┌─────────────────┐
+│ React Frontend  │
+└────────┬────────┘
+         │ REST API
+         ▼
+┌─────────────────┐
+│ Express Backend │
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│ MongoDB Atlas   │
+└─────────────────┘
 ```
 
 ---
 
-## 📡 API Endpoints
+## API Endpoints
 
 ### Parts
 
@@ -97,16 +119,36 @@ MongoDB Atlas
 
 ---
 
-## 🚀 Installation
+## Screenshots
 
-### 1. Clone the Repository
+### Application Dashboard
+
+<img width="1917" height="992" alt="Dashboard" src="https://github.com/user-attachments/assets/245236a4-cf9f-4fb5-9dfd-ac1ce2eafc74" />
+
+### Configuration Builder
+
+<img width="1814" height="896" alt="Builder" src="https://github.com/user-attachments/assets/06157b83-9f7e-4c88-b6aa-13bc1c28855f" />
+
+### Price Breakdown
+
+<img width="1370" height="927" alt="Pricing" src="https://github.com/user-attachments/assets/a44e7604-6556-4887-9e55-4ce8f20142a1" />
+
+### Saved Configurations
+
+<img width="955" height="364" alt="Saved Configurations" src="https://github.com/user-attachments/assets/b7ce14a6-8d98-4f3b-b31c-dfad003c379a" />
+
+---
+
+## Installation
+
+### Clone Repository
 
 ```bash
-git clone https://github.com/your-username/CycleForge-Pricing-Engine.git
-cd CycleForge-Pricing-Engine
+git clone https://github.com/SyedNaweed/cycleforge-pricing-engine.git
+cd cycleforge-pricing-engine
 ```
 
-### 2. Backend Setup
+### Backend Setup
 
 ```bash
 cd backend
@@ -120,7 +162,7 @@ Backend runs on:
 http://localhost:5000
 ```
 
-### 3. Frontend Setup
+### Frontend Setup
 
 ```bash
 cd frontend
@@ -136,9 +178,9 @@ http://localhost:5173
 
 ---
 
-## 🔐 Environment Variables
+## Environment Variables
 
-Create a `.env` file inside the `backend` folder:
+Create a `.env` file inside the backend directory:
 
 ```env
 MONGODB_URI=your_mongodb_connection_string
@@ -147,58 +189,56 @@ PORT=5000
 
 ---
 
-## 📸 Screenshots
+## Design Decisions
 
-Place screenshots inside:
+### MongoDB Atlas
 
-```text
-docs/screenshots/
-```
+Chosen for flexible schema management and cloud-hosted persistence.
 
-Suggested screenshots:
+### React
 
-- Dashboard
-- Configuration Builder
-- Saved Configurations
-- Pricing Breakdown
+Used to provide a responsive, component-based user interface with dynamic updates.
 
----
+### Express.js
 
-## 📈 Future Improvements
-
-- Authentication & Role-Based Access Control
-- Historical Price Tracking
-- PDF Quotation Generation
-- Analytics Dashboard
-- Export Reports (CSV/PDF)
-- Inventory Integration
+Provides lightweight REST APIs for configuration and component management.
 
 ---
 
-## ✅ Assignment Requirements Covered
+## Future Enhancements
 
-- Interactive Backend
-- Interactive Frontend UI
-- Pricing Engine Logic
-- Component Management
-- Configuration Management
-- Real-Time Price Calculation
-- MongoDB Atlas Integration
-- REST API Architecture
-- Persistent Data Storage
+* Authentication & Role-Based Access Control
+* Historical Price Tracking
+* PDF Quotation Generation
+* Inventory Integration
+* Analytics Dashboard
+* Export Reports (CSV/PDF)
 
 ---
 
-## 👨‍💻 Author
+## Assignment Requirements Covered
+
+* Interactive Backend
+* Interactive Frontend UI
+* Pricing Engine
+* Component Management
+* Configuration Management
+* MongoDB Atlas Integration
+* REST API Architecture
+* Persistent Storage
+* Dynamic Pricing Logic
+
+---
+
+## Author
 
 **Syed Naweed S N**
 
-B.Tech Information Technology  
+B.Tech Information Technology
 VIT Vellore
 
 ---
 
-## 📄 License
+## License
 
-This project was developed for the Hero Cycles Engineering Assignment and is intended for educational and evaluation purposes.
-````
+Developed for the Hero Cycles Engineering Assignment and intended for educational and evaluation purposes.
